@@ -8,4 +8,4 @@ services:
       - DISABLE_AUTHENTICATION=${DISABLE_AUTHENTICATION:-}
       - OPTIONS=${OPTIONS:---append-only}
     volumes:
-      - ./data:/data
+      - ${DATA_DIR:-./data}:/data
