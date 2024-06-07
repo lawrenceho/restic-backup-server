@@ -1,0 +1,11 @@
+services:
+  rest-server:
+    image: restic/rest-server:0.12.1
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: always
+    environment:
+      - DISABLE_AUTHENTICATION=${DISABLE_AUTHENTICATION:-}
+      - OPTIONS=${OPTIONS:---append-only}
+    volumes:
+      - ./data:/data
